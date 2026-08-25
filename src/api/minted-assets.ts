@@ -1,5 +1,5 @@
 import { isAudioContentType, isSupportedAssetContentType, normalizeAssetContentType } from 'helpers/asset-media';
-import { arweaveDataUrl, arweaveGatewayFromLocation } from 'helpers/config';
+import { arweaveDataUrl, permanentContentGatewayFromLocation } from 'helpers/config';
 
 import type { AssetSummary, Collection } from './collections';
 
@@ -99,8 +99,7 @@ export function createdCollection(assets: AssetSummary[] = loadMintedAssets()): 
 export function assetFromMintState(
 	processId: string,
 	raw: Record<string, unknown>,
-	fallbackName = '',
-	processGateway?: string
+	fallbackName = ''
 ): AssetSummary | null {
 	const explicitMediaId = String(raw['asset-data'] ?? '');
 	const mediaId = explicitMediaId || processId;
@@ -118,8 +117,7 @@ export function assetFromMintState(
 		!name
 	)
 		return null;
-	const gateway = arweaveGatewayFromLocation();
-	const mediaGateway = mediaId === processId && processGateway ? processGateway : gateway;
+	const mediaGateway = permanentContentGatewayFromLocation();
 	return {
 		id: processId,
 		name,
@@ -130,7 +128,7 @@ export function assetFromMintState(
 		...(isAudioContentType(contentType)
 			? {
 					media: arweaveDataUrl(mediaId, mediaGateway),
-					...(artworkId ? { image: arweaveDataUrl(artworkId, gateway) } : {}),
+					...(artworkId ? { image: arweaveDataUrl(artworkId, mediaGateway) } : {}),
 			  }
 			: { image: arweaveDataUrl(mediaId, mediaGateway) }),
 	};

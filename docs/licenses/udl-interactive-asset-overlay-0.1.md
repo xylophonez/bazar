@@ -55,9 +55,10 @@ Licensed Atomic Asset where the medium reasonably permits it.
 
 ## 4. Initial Term
 
-`Interaction-Term-Days` must be a positive whole number. The initial Active
-Term begins at the timestamp of the Arweave block that first confirms the
-Licensed Atomic Asset and continues for that number of consecutive 24-hour
+The `Interaction-Term-Days` value declared by the Arweave transaction
+containing this licence definition must be a positive whole number. The initial
+Active Term begins at the timestamp of the Arweave block that first confirms
+the Licensed Atomic Asset and continues for that number of consecutive 24-hour
 periods.
 
 The term belongs to the Licensed Atomic Asset. A change of beneficial owner
@@ -79,11 +80,11 @@ state to create unrelated products or Derivations.
 
 ## 6. Renewal
 
-If the Licensed Atomic Asset declares `Renewal-Fee`, `Currency`, and
-`Payment-Address`, its current beneficial owner may renew the Interactive Right
-by paying the Renewal Fee to the Payment Address in the declared Currency and
-publishing or retaining verifiable evidence that identifies the Licensed
-Atomic Asset.
+If the Arweave transaction containing this licence definition declares
+`Renewal-Fee`, `Currency`, and `Payment-Address`, the Licensed Atomic Asset's
+current beneficial owner may renew the Interactive Right by paying the Renewal
+Fee to the Payment Address in the declared Currency and publishing or retaining
+verifiable evidence that identifies the Licensed Atomic Asset.
 
 Each valid renewal adds another `Interaction-Term-Days` consecutive 24-hour
 periods. If payment is confirmed before the current term ends, the renewal
@@ -96,24 +97,28 @@ Payment by a former owner does not renew rights for that former owner. A third
 party may pay on behalf of the current beneficial owner, but the rights remain
 with the current beneficial owner.
 
-## 7. Required Asset Parameters
+## 7. Licence Definition Schedule
 
-The Licensed Atomic Asset must declare:
+The Licensed Atomic Asset identifies this licence by setting its `License` tag
+to the transaction ID of this licence definition. Bazar or another minting
+client need not duplicate this definition's parameters on the asset.
+
+The Arweave transaction containing this licence definition must declare:
 
 | Tag | Required value |
 | --- | --- |
-| `License` | Transaction ID of this licence definition |
 | `Base-License` | `dE0rmDfl9_OWjkDznNEXHaSO_JohJkRolvMzaCroUdw` |
 | `Interaction-Term-Days` | Positive whole number |
 | `Renewal-Fee` | Positive decimal amount |
 | `Currency` | Payment currency identifier |
 | `Payment-Address` | Address compatible with the declared currency |
 
-The asset should also use the ANS-105 `Creator` and `Source` tags to identify
-the creator and the master/source artwork.
+Publishing a different valid Schedule creates a separate, immutable licence
+version with a different transaction ID. The Licensed Atomic Asset should also
+use provenance tags to identify the creator and master/source artwork.
 
-If a required parameter is absent or invalid, the Interactive Right is not
-granted. The permanent read-only rights in Section 5 still apply to any
+If a required Schedule value is absent or invalid, the Interactive Right is
+not granted. The permanent read-only rights in Section 5 still apply to any
 Authorised State validly produced during an earlier Active Term.
 
 ## 8. Licence Description, Not Technical Enforcement
